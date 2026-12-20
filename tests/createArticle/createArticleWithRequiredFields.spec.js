@@ -5,8 +5,8 @@ test.beforeEach(async ({ page, user }) => {
   await signUpUser(page, user);
 });
 
-test.only('Creat an article with required fields', async ({
+test('Creat an article with required fields', async ({
   articleWithoutTags,
 }) => {
-  await articleWithoutTags;
+  articleWithoutTags;
 });
