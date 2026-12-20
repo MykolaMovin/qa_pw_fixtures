@@ -6,10 +6,13 @@ export class CreateArticlePage {
     this.titleField = page.getByPlaceholder('Article Title');
     this.descriptionField = page.getByPlaceholder(`What's this article about?`);
     this.textField = page.getByPlaceholder('Write your article (in markdown)');
+    this.tagsField = page.getByPlaceholder('Enter tags', { exact: true });
+    this.tagItems = page.locator('.editor-page .tag-list .tag-pill');
     this.publishArticleButton = page.getByRole('button', {
       name: 'Publish Article',
+      exact: true,
     });
-    this.errorMessage = page.getByRole('list').nth(1);
+    this.errorMessage = page.locator('.error-messages');
   }
 
   async fillTitleField(title) {
@@ -27,6 +30,15 @@ export class CreateArticlePage {
   async fillTextField(text) {
     await test.step(`Fill the 'Text' field`, async () => {
       await this.textField.fill(text);
+    });
+  }
+
+  async fillTagsField(tags = []) {
+    await test.step('Fill the article tags', async () => {
+      for (const tag of tags) {
+        await this.tagsField.fill(tag);
+        await this.tagsField.press('Enter');
+      }
     });
   }
 
